@@ -41,6 +41,13 @@ const Projects = () => {
               />
               <SquareBox
                 featured
+                title="Trainbase"
+                description="A marketplace app for personal trainers and instructors in Poland, live on Android and iOS. Clients find a trainer, book and pay for sessions, and keep a private training diary. Trainers get their schedule, clients, settlements and weekly payouts in one place, with no subscription. Behind it: a React Native app, a TypeScript API on Cloudflare Workers with PostgreSQL, a web admin panel, monthly invoicing, complaints and disputes handling, all in Polish, English and Ukrainian."
+                link="https://trainbase.net"
+                linkText="Visit Site"
+              />
+              <SquareBox
+                featured
                 title="Emoji Picker"
                 description="Simple emoji picker for MACOS built with SwiftUI. Replacement for native solution. Click § → Select emoji → Paste Emoji whenever you want"
                 link="https://emoji-picker.jakub.gradzewi.cz"
