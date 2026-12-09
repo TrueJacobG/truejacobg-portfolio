@@ -25,7 +25,7 @@ const opinions = [
 const About = () => {
   return (
     <>
-      <Metadata />
+      <Metadata title="About" description="Fullstack developer working in TypeScript and Java: React Native apps, APIs on Cloudflare Workers and Spring Boot, PostgreSQL." path="/about" />
       <PageShell>
         <section className="text-center mb-16 animate-fade-up">
           <div className="relative inline-block mb-8">
@@ -36,22 +36,27 @@ const About = () => {
           </div>
           <p className="text-emerald-400/80 text-sm font-mono tracking-widest uppercase mb-3">About Me</p>
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">
-            Fullstack Developer · <span className="gradient-text">Java & React</span>
+            Fullstack Developer · <span className="gradient-text">TypeScript & Java</span>
           </h1>
           <p className="text-zinc-400 text-lg max-w-2xl mx-auto leading-relaxed">
-            I am a Fullstack Software Developer dedicated to building scalable, high-performance systems and intuitive
-            user experiences.
+            I build products end to end: mobile apps, APIs, databases and the pipelines that ship them.
           </p>
         </section>
 
         <section className="glass-card rounded-2xl p-6 sm:p-8 mb-12 animate-fade-up-delay-1">
+          <p className="text-zinc-300 leading-relaxed text-center sm:text-left mb-4">
+            Currently building <span className="text-zinc-100 font-medium">Trainbase</span>, a booking and payments app
+            for personal trainers, and <span className="text-zinc-100 font-medium">BFA</span>, a knowledge base for
+            anglers. Both are TypeScript end to end: React Native with Expo on mobile, Hono and Fastify APIs, and
+            PostgreSQL.
+          </p>
           <p className="text-zinc-300 leading-relaxed text-center sm:text-left">
             My core expertise lies in architecting robust backend solutions using Java 21 and Spring Boot. I thrive in
             microservices environments, managing complex data across PostgreSQL and MySQL while ensuring system
             reliability through Jenkins CI/CD pipelines and comprehensive testing with JUnit, Spock, and Cucumber. On the
             frontend, I bridge the gap between logic and design using TypeScript and React. I am a firm believer in the
             clean code philosophy, constantly exploring emerging technologies to solve complex problems with elegant,
-            maintainable solutions. Currently experimenting with AI agentic tools.
+            maintainable solutions, and I use AI agents daily as part of that workflow.
           </p>
         </section>
 

@@ -25,7 +25,7 @@ const socialLinks = [
 const Contact = () => {
   return (
     <>
-      <Metadata />
+      <Metadata title="Contact" description="Find Jakub Gradzewicz on GitHub and LinkedIn." path="/contact" />
       <PageShell>
         <section className="text-center mb-16 animate-fade-up">
           <p className="text-emerald-400/80 text-sm font-mono tracking-widest uppercase mb-4">Get in Touch</p>

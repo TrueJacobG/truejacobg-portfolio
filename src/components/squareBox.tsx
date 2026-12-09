@@ -8,9 +8,10 @@ interface Props {
   linkText?: string;
   badge?: string;
   featured?: boolean;
+  tech?: string[];
 }
 
-const SquareBox = ({ title, description, link, linkText = "View Project", badge, featured = false }: Props) => {
+const SquareBox = ({ title, description, link, linkText = "View Project", badge, featured = false, tech }: Props) => {
   return (
     <article className={`glass-card rounded-xl p-6 ${featured ? "sm:p-8" : ""}`}>
       <div className="flex flex-col h-full gap-4">
@@ -25,6 +26,7 @@ const SquareBox = ({ title, description, link, linkText = "View Project", badge,
           )}
         </div>
         {description && <p className="text-zinc-400 text-sm leading-relaxed flex-1">{description}</p>}
+        {tech && <p className="font-mono text-xs text-zinc-500">{tech.join(" · ")}</p>}
         <Link
           href={link}
           target="_blank"
