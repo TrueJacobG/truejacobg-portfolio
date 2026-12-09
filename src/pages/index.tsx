@@ -41,14 +41,6 @@ const Projects = () => {
               />
               <SquareBox
                 featured
-                title="AI RPG Game Maker"
-                badge="Work In Progress"
-                description="Run a tabletop RPG as the game master without the paperwork. A tablet on the table listens to the players' decisions, every player gets their character on a phone by scanning a QR code, and an AI assistant helps you stick to your own plot. Open-source framework on Cloudflare Workers, the story stays yours."
-                link="https://rpg.jakub.gradzewi.cz/"
-                linkText="Visit Site"
-              />
-              <SquareBox
-                featured
                 title="Emoji Picker"
                 description="Simple emoji picker for MACOS built with SwiftUI. Replacement for native solution. Click § → Select emoji → Paste Emoji whenever you want"
                 link="https://emoji-picker.jakub.gradzewi.cz"
@@ -59,12 +51,6 @@ const Projects = () => {
                 description="A featherweight Hidden Bar alternative for MACOS. Declutter the menu bar in one click while using a fraction of the memory. Free & open source, no permissions needed."
                 link="https://hiddenicons.jakub.gradzewi.cz"
                 linkText="Visit Site"
-              />
-              <SquareBox
-                featured
-                title="EU Car Licence Plate Validator"
-                description="Open-source project for validating EU car licence plates. It can be used as a library for various of languages (python, java, typescript, go, ruby). It supports all EU countries and their licence plate formats."
-                link="https://eu-licence.jakub.gradzewi.cz/"
               />
               <SquareBox
                 featured
@@ -124,6 +110,17 @@ const Projects = () => {
           <section>
             <SectionHeader title="Tech Demo" subtitle="Not finished, but interesting experiments" />
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <SquareBox
+                title="AI RPG Game Maker"
+                description="Run a tabletop RPG as the game master without the paperwork. A tablet on the table listens to the players' decisions, every player gets their character on a phone by scanning a QR code, and an AI assistant helps you stick to your own plot. Open-source framework on Cloudflare Workers, the story stays yours."
+                link="https://rpg.jakub.gradzewi.cz/"
+                linkText="Visit Site"
+              />
+              <SquareBox
+                title="EU Car Licence Plate Validator"
+                description="Open-source project for validating EU car licence plates. It can be used as a library for various of languages (python, java, typescript, go, ruby). It supports all EU countries and their licence plate formats."
+                link="https://eu-licence.jakub.gradzewi.cz/"
+              />
               <SquareBox
                 title="Java Spring Boot 3 - Auth Example"
                 description="Simple example of stateless token auth with Spring Boot 3 + Spring Security 6"
