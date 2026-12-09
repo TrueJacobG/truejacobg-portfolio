@@ -66,6 +66,12 @@ const Projects = () => {
                 description="Open-source project for validating EU car licence plates. It can be used as a library for various of languages (python, java, typescript, go, ruby). It supports all EU countries and their licence plate formats."
                 link="https://eu-licence.jakub.gradzewi.cz/"
               />
+              <SquareBox
+                featured
+                title="Chess Review"
+                description="Game review for chess.com players that runs on your own machine. Search any player, browse their history, and open a game: Stockfish analyzes it in the background while you step through the moves. You get accuracy, every mistake with the better move and the engine line, plus stats on openings, game phases and time trouble. Nothing leaves your computer."
+                link="https://github.com/TrueJacobG/chess-review"
+              />
             </div>
           </section>
 
@@ -160,6 +166,11 @@ const Projects = () => {
           <section>
             <SectionHeader title="Open-source Contributions" subtitle="Giving back to the community" />
             <div className="grid sm:grid-cols-2 gap-4">
+              <SquareBox
+                title="Android IP Camera"
+                description="Fixed the control panel on iOS Safari: the live preview now plays, and audio goes through Web Audio on WebKit browsers"
+                link="https://github.com/DigitallyRefined/android-ip-camera"
+              />
               <SquareBox
                 title="Datafaker"
                 description="Fixed a couple of bugs related to 🇸🇪 Swedish SSN generation and validation"
