@@ -9,9 +9,17 @@ interface Props {
   badge?: string;
   featured?: boolean;
   tech?: string[];
+  sourceLink?: string;
 }
 
-const SquareBox = ({ title, description, link, linkText = "View Project", badge, featured = false, tech }: Props) => {
+const ExternalLink = ({ href, text }: { href: string; text: string }) => (
+  <Link href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-medium text-emerald-400 hover:text-emerald-300 transition-colors group w-fit">
+    {text}
+    <FaArrowUpRightFromSquare className="text-xs opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+  </Link>
+);
+
+const SquareBox = ({ title, description, link, linkText = "View Project", badge, featured = false, tech, sourceLink }: Props) => {
   return (
     <article className={`glass-card rounded-xl p-6 ${featured ? "sm:p-8" : ""}`}>
       <div className="flex flex-col h-full gap-4">
@@ -27,15 +35,10 @@ const SquareBox = ({ title, description, link, linkText = "View Project", badge,
         </div>
         {description && <p className="text-zinc-400 text-sm leading-relaxed flex-1">{description}</p>}
         {tech && <p className="font-mono text-xs text-zinc-500">{tech.join(" · ")}</p>}
-        <Link
-          href={link}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 text-sm font-medium text-emerald-400 hover:text-emerald-300 transition-colors group w-fit"
-        >
-          {linkText}
-          <FaArrowUpRightFromSquare className="text-xs opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-        </Link>
+        <div className="flex flex-wrap gap-x-6 gap-y-2">
+          <ExternalLink href={link} text={linkText} />
+          {sourceLink && <ExternalLink href={sourceLink} text="View Project" />}
+        </div>
       </div>
     </article>
   );
