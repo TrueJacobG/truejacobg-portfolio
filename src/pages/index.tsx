@@ -5,11 +5,12 @@ import SquareBox from "@/components/squareBox";
 import Link from "next/link";
 
 const aocYears = [
-  { year: "2025", link: "https://github.com/TrueJacobG/advent-of-code-2025" },
-  { year: "2024", link: "https://github.com/TrueJacobG/advent-of-code-2024" },
-  { year: "2023", link: "https://github.com/TrueJacobG/advent-of-code-2023" },
-  { year: "2022", link: "https://github.com/TrueJacobG/advent-of-code-2022" },
-  { year: "2021", link: "https://github.com/TrueJacobG/advent-of-code-2021" },
+  { year: "2026", language: "Rust", link: "https://github.com/TrueJacobG/advent-of-code-2026" },
+  { year: "2025", language: "Kotlin", link: "https://github.com/TrueJacobG/advent-of-code-2025" },
+  { year: "2024", language: "TypeScript", link: "https://github.com/TrueJacobG/advent-of-code-2024" },
+  { year: "2023", language: "Java", link: "https://github.com/TrueJacobG/advent-of-code-2023" },
+  { year: "2022", language: "Java", link: "https://github.com/TrueJacobG/advent-of-code-2022" },
+  { year: "2021", language: "Python", link: "https://github.com/TrueJacobG/advent-of-code-2021" },
 ];
 
 const Projects = () => {
@@ -218,15 +219,16 @@ const Projects = () => {
           <section>
             <SectionHeader title="Advent of Code" subtitle="Annual puzzle-solving ritual" />
             <div className="flex flex-wrap justify-center gap-3">
-              {aocYears.map(({ year, link }) => (
+              {aocYears.map(({ year, language, link }) => (
                 <Link
                   key={year}
                   href={link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="glass-card rounded-lg px-5 py-3 text-sm font-mono font-medium text-zinc-300 hover:text-emerald-400 min-w-[5rem] text-center"
+                  className="glass-card rounded-lg px-5 py-3 text-sm font-mono font-medium text-zinc-300 hover:text-emerald-400 min-w-[5rem] text-center flex flex-col items-center gap-1"
                 >
-                  {year}
+                  <span>{year}</span>
+                  <span className="text-xs font-normal text-zinc-500">{language}</span>
                 </Link>
               ))}
             </div>
