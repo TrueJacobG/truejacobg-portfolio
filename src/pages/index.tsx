@@ -68,9 +68,11 @@ const Projects = () => {
               <SquareBox
                 featured
                 title="Chess Review"
-                description="Game review for chess.com players that runs on your own machine. Search any player, browse their history, and open a game: Stockfish analyzes it in the background while you step through the moves. You get accuracy, every mistake with the better move and the engine line, plus stats on openings, game phases and time trouble. Nothing leaves your computer."
-                tech={["TypeScript", "React", "Fastify", "SQLite", "Stockfish"]}
-                link="https://github.com/TrueJacobG/chess-review"
+                description="Game review for chess.com players. Search any player, browse their history, and open a game: Stockfish analyzes it while you step through the moves. You get accuracy, every mistake with the better move and the engine line, plus stats on openings, game phases and time trouble. Try it online, where Stockfish runs in your browser as WebAssembly, or run the open-source version on your own machine."
+                tech={["TypeScript", "React", "Fastify", "PostgreSQL", "Stockfish WASM"]}
+                link="https://chess.jakub.gradzewi.cz"
+                linkText="View Site"
+                sourceLink="https://github.com/TrueJacobG/chess-review"
               />
             </div>
           </section>
