@@ -52,6 +52,15 @@ const Projects = () => {
               />
               <SquareBox
                 featured
+                title="Full Framework"
+                logo="/ff.svg"
+                description="I kept setting up the same coding rules on two Macs. Full Framework lets me share one workflow across Claude Code, Codex, GitHub Copilot and Antigravity, while keeping permissions and private notes separate on each machine."
+                tech={["Python", "Markdown", "macOS"]}
+                link="https://github.com/TrueJacobG/full-agentic-workflow-framework"
+                linkText="View on GitHub"
+              />
+              <SquareBox
+                featured
                 title="Emoji Picker"
                 tech={["Swift", "SwiftUI"]}
                 description="Simple emoji picker for MACOS built with SwiftUI. Replacement for native solution. Click § → Select emoji → Paste Emoji whenever you want"

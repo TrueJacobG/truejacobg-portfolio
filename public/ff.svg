@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="name">
+  <title id="name">Full Framework</title>
+  <rect width="128" height="128" rx="28" fill="#0b181b"/>
+  <g transform="translate(24 29) skewX(-12)">
+    <path d="M8 0H53V16H25V28H47V44H25V62L8 72Z" fill="#effbf6"/>
+    <path d="M59 0H104V16H76V28H98V44H76V62L59 72Z" fill="#51e5b3"/>
+  </g>
+</svg>
