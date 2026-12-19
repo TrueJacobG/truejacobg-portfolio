@@ -35,6 +35,7 @@ const Projects = () => {
               <SquareBox
                 featured
                 title="BFA"
+                logo="/bfa.webp"
                 badge="Work In Progress"
                 description="I believe that all of us had that moment (perhaps after watching &quot;The Social Network&quot;) in life that just made love coding... and not just coding another calculator or weather app (yeah, I've made a couple of those by myself 😅). I've meant to code something BIG. And I believe this is that project for me. The greatest source of knowledge for every fisherman in the WORLD (or just Poland, let's start down-to-earth)"
                 tech={["React Native", "Expo", "Fastify", "PostgreSQL"]}
@@ -44,6 +45,7 @@ const Projects = () => {
               <SquareBox
                 featured
                 title="Trainbase"
+                logo="/trainbase.webp"
                 badge="Work In Progress"
                 tech={["React Native", "Expo", "Hono", "Cloudflare Workers", "PostgreSQL"]}
                 description="A marketplace app for personal trainers and instructors in Poland, live on Android and iOS. Clients find a trainer, book and pay for sessions, and keep a private training diary. Trainers get their schedule, clients, settlements and weekly payouts in one place, with no subscription. Also a web admin panel, monthly invoicing, and complaints and disputes handling, all in Polish, English and Ukrainian."
@@ -62,6 +64,7 @@ const Projects = () => {
               <SquareBox
                 featured
                 title="Emoji Picker"
+                logo="/emoji-picker.webp"
                 tech={["Swift", "SwiftUI"]}
                 description="Simple emoji picker for MACOS built with SwiftUI. Replacement for native solution. Click § → Select emoji → Paste Emoji whenever you want"
                 link="https://emoji-picker.jakub.gradzewi.cz"
@@ -69,6 +72,7 @@ const Projects = () => {
               <SquareBox
                 featured
                 title="Hidden Icons"
+                logo="/hidden-icons.svg"
                 tech={["Swift", "AppKit"]}
                 description="A featherweight Hidden Bar alternative for MACOS. Declutter the menu bar in one click while using a fraction of the memory. Free & open source, no permissions needed."
                 link="https://hiddenicons.jakub.gradzewi.cz"
@@ -77,6 +81,7 @@ const Projects = () => {
               <SquareBox
                 featured
                 title="Chess Review"
+                logo="/chess-review.svg"
                 description="Game review for chess.com players. Search any player, browse their history, and open a game: Stockfish analyzes it while you step through the moves. You get accuracy, every mistake with the better move and the engine line, plus stats on openings, game phases and time trouble. Try it online, where Stockfish runs in your browser as WebAssembly, or run the open-source version on your own machine."
                 tech={["TypeScript", "React", "Fastify", "PostgreSQL", "Stockfish WASM"]}
                 link="https://chess.jakub.gradzewi.cz"

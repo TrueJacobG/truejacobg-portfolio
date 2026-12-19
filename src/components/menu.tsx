@@ -11,14 +11,14 @@ const Menu = () => {
   const router = useRouter();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/5 bg-zinc-950/70 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-white/5 bg-zinc-950">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <nav className="flex justify-between items-center h-16">
           <Link href="/" className="group flex items-center gap-2">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-500 to-cyan-500 text-sm font-bold text-zinc-950">
               JG
             </span>
-            <span className="text-lg font-semibold tracking-tight group-hover:text-emerald-400 transition-colors">
+            <span className="max-[380px]:sr-only text-lg font-semibold tracking-tight group-hover:text-emerald-400 transition-colors">
               TrueJacobG
             </span>
           </Link>
