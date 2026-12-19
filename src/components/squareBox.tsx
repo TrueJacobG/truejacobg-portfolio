@@ -25,7 +25,7 @@ const SquareBox = ({ title, description, link, linkText = "View Project", badge,
   return (
     <article className={`glass-card rounded-xl p-6 ${featured ? "sm:p-8" : ""}`}>
       <div className="flex flex-col h-full gap-4">
-        <div className="flex items-start justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <h3 className={`flex items-center gap-3 font-bold tracking-tight text-zinc-100 ${featured ? "text-xl sm:text-2xl" : "text-lg"}`}>
             {logo && <Image src={logo} alt="" width={40} height={40} className="shrink-0 rounded-lg" />}
             {title}
