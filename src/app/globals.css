@@ -7,149 +7,42 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 
-  --color-surface: #111118;
-  --color-surface-raised: #1a1a24;
-  --color-surface-hover: #22222e;
-  --color-border: rgba(255, 255, 255, 0.08);
-  --color-border-hover: rgba(16, 185, 129, 0.4);
-  --color-accent: #10b981;
-  --color-accent-secondary: #06b6d4;
-  --color-muted: #71717a;
-}
-
-:root {
-  --background: #09090b;
-  --foreground: #fafafa;
-  --gradient-start: #10b981;
-  --gradient-end: #06b6d4;
-}
-
-html {
-  scroll-behavior: smooth;
+  --color-ink: #07090a;
+  --color-panel: #0d1214;
+  --color-line: #1e2628;
+  --color-text: #e9eeec;
+  --color-muted: #93a09c;
+  --color-mint: #51e5b3;
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
+  background-color: var(--color-ink);
+  color: var(--color-text);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
 
 ::selection {
-  background-color: rgba(16, 185, 129, 0.35);
-  color: #fff;
+  background-color: var(--color-mint);
+  color: var(--color-ink);
 }
 
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
+:focus-visible {
+  outline: 2px solid var(--color-mint);
+  outline-offset: -2px;
+}
+
+/* A 1px gap over the line colour draws shared hairlines between cells. */
+@utility hairline-grid {
+  display: grid;
+  gap: 1px;
+  background-color: var(--color-line);
+  border-block: 1px solid var(--color-line);
+
+  & > * {
+    background-color: var(--color-ink);
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  & > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: -200% center;
-  }
-  100% {
-    background-position: 200% center;
-  }
-}
-
-@keyframes pulse-glow {
-  0%,
-  100% {
-    opacity: 0.4;
-  }
-  50% {
-    opacity: 0.8;
-  }
-}
-
-.animate-fade-up {
-  animation: fade-up 0.6s ease-out both;
-}
-
-.animate-fade-up-delay-1 {
-  animation: fade-up 0.6s ease-out 0.1s both;
-}
-
-.animate-fade-up-delay-2 {
-  animation: fade-up 0.6s ease-out 0.2s both;
-}
-
-.animate-fade-up-delay-3 {
-  animation: fade-up 0.6s ease-out 0.3s both;
-}
-
-.gradient-text {
-  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.bg-grid {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-.bg-glow {
-  background:
-    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(16, 185, 129, 0.15), transparent),
-    radial-gradient(ellipse 60% 40% at 80% 60%, rgba(6, 182, 212, 0.08), transparent),
-    var(--background);
-}
-
-.glass-card {
-  background: rgba(26, 26, 36, 0.6);
-  border: 1px solid var(--color-border);
-}
-
-@media (hover: hover) {
-  .glass-card:hover {
-    border-color: var(--color-border-hover);
-  }
-}
-
-.glass-card:focus-within {
-  border-color: var(--color-border-hover);
-}
-
-.nav-link {
-  position: relative;
-  color: var(--color-muted);
-  transition: color 0.2s ease;
-}
-
-.nav-link:hover,
-.nav-link-active {
-  color: var(--foreground);
-}
-
-.nav-link::after {
-  content: "";
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
-  transition: width 0.3s ease;
-  border-radius: 1px;
-}
-
-.nav-link:hover::after,
-.nav-link-active::after {
-  width: 100%;
-}
-
-.section-divider {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--color-border), transparent);
 }

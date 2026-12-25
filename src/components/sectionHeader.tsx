@@ -1,18 +1,13 @@
 interface SectionHeaderProps {
   title: string;
   subtitle?: string;
-  id?: string;
 }
 
-const SectionHeader = ({ title, subtitle, id }: SectionHeaderProps) => {
+const SectionHeader = ({ title, subtitle }: SectionHeaderProps) => {
   return (
-    <div id={id} className="mb-10 scroll-mt-24">
-      <div className="flex items-center gap-4 mb-2">
-        <div className="h-px flex-1 bg-gradient-to-r from-transparent to-emerald-500/30" />
-        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-center sm:whitespace-nowrap">{title}</h2>
-        <div className="h-px flex-1 bg-gradient-to-l from-transparent to-emerald-500/30" />
-      </div>
-      {subtitle && <p className="text-center text-zinc-400 text-sm max-w-xl mx-auto">{subtitle}</p>}
+    <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-line px-4 pb-5 pt-10 sm:px-8">
+      <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
+      {subtitle && <p className="font-mono text-xs text-muted">{subtitle}</p>}
     </div>
   );
 };
