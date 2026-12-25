@@ -20,7 +20,7 @@ const Projects = () => {
       <Metadata title="Projects" description="Projects by Jakub Gradzewicz: Trainbase, BFA, macOS apps, open-source contributions and experiments." path="/" />
       <PageShell>
         <PageHeader title="Things I&apos;ve built">
-          Apps, fixes to open-source projects and experiments. Some are finished.
+          Apps, experiments and a few fixes to other people&apos;s code. Some of it is even finished.
         </PageHeader>
 
         <div className="space-y-12">
@@ -32,7 +32,7 @@ const Projects = () => {
                 title="BFA"
                 logo="/bfa.webp"
                 badge="Work in progress"
-                description="I believe that all of us had that moment (perhaps after watching &quot;The Social Network&quot;) in life that made us love coding... and not just coding another calculator or weather app (yeah, I've made a couple of those by myself 😅). I've been meaning to code something BIG. And I believe this is that project for me. The greatest source of knowledge for every fisherman in the WORLD (or just Poland, let's start down-to-earth)"
+                description="I believe that all of us had that moment (perhaps after watching &quot;The Social Network&quot;) in life that made us love coding... and not just coding another calculator or weather app (yeah, I've made a couple of those myself 😅). I've been meaning to code something BIG. And I believe this is that project for me. The greatest source of knowledge for every fisherman in the WORLD (or just Poland, let's start down-to-earth). Today it's a fishing logbook for your trips, catches, tackle and stats, shared with friends."
                 tech={["React Native", "Expo", "Fastify", "PostgreSQL"]}
                 link="https://bfa.boats"
                 linkText="Visit site"
@@ -43,7 +43,7 @@ const Projects = () => {
                 logo="/trainbase.webp"
                 badge="Work in progress"
                 tech={["React Native", "Expo", "Hono", "Cloudflare Workers", "PostgreSQL"]}
-                description="A marketplace app for personal trainers and instructors in Poland, live on Android and iOS. Clients find a trainer, book and pay for sessions, and keep a private training diary. Trainers get their schedule, clients, settlements and weekly payouts in one place, with no subscription. Also a web admin panel, monthly invoicing, and complaints and disputes handling, all in Polish, English and Ukrainian."
+                description="An app for finding a personal trainer or instructor in Poland, live on Android and iOS. You pick one, book, pay and keep your own private training diary. Trainers get their schedule, clients, settlements and weekly payouts in one place, and there's no subscription. Behind it there's also the unglamorous stuff: a web admin panel, monthly invoices and complaints and disputes. It speaks Polish, English and Ukrainian."
                 link="https://trainbase.net"
                 linkText="Visit site"
               />
@@ -51,7 +51,7 @@ const Projects = () => {
                 featured
                 title="Full Framework"
                 logo="/ff.svg"
-                description="I kept setting up the same coding rules on two Macs. Full Framework lets me share one workflow across Claude Code, Codex, GitHub Copilot and Antigravity, while keeping permissions and private notes separate on each machine."
+                description="I kept setting up the same coding rules on two Macs, so I made one workflow for Claude Code, Codex, GitHub Copilot and Antigravity. Each Mac still keeps its own permissions and private notes."
                 tech={["Python", "Markdown", "macOS"]}
                 link="https://github.com/TrueJacobG/full-agentic-workflow-framework"
                 linkText="View on GitHub"
@@ -61,7 +61,7 @@ const Projects = () => {
                 title="Emoji Picker"
                 logo="/emoji-picker.webp"
                 tech={["Swift", "SwiftUI"]}
-                description="A SwiftUI replacement for the macOS emoji picker. Press §, pick an emoji, paste it anywhere."
+                description="My own replacement for the macOS emoji picker. Press §, grab an emoji, paste it wherever you want."
                 link="https://emoji-picker.jakub.gradzewi.cz"
               />
               <SquareBox
@@ -69,7 +69,7 @@ const Projects = () => {
                 title="Hidden Icons"
                 logo="/hidden-icons.svg"
                 tech={["Swift", "AppKit"]}
-                description="A featherweight Hidden Bar alternative for macOS. Declutter the menu bar in one click while using a fraction of the memory. Free & open source, no permissions needed."
+                description="Hidden Bar, but much lighter on memory. One click and the extra menu bar icons on your Mac are gone. It's free, open source and doesn't even ask for permissions."
                 link="https://hiddenicons.jakub.gradzewi.cz"
                 linkText="Visit site"
               />
@@ -77,7 +77,7 @@ const Projects = () => {
                 featured
                 title="Chess Review"
                 logo="/chess-review.svg"
-                description="Game review for chess.com players. Search any player, browse their history, and open a game: Stockfish analyzes it while you step through the moves. You get accuracy, every mistake with the better move and the engine line, plus stats on openings, game phases and time trouble. Try it online, where Stockfish runs in your browser as WebAssembly, or run the open-source version on your own machine."
+                description="Played a game on chess.com? Find yourself or anyone else, open a game and step through it while Stockfish tells you what went wrong. You get accuracy, each mistake with the better move and the engine line, and stats on openings, game phases and time trouble. Online, Stockfish runs right in your browser as WebAssembly. You can also run the open-source version on your own machine."
                 tech={["TypeScript", "React", "Fastify", "PostgreSQL", "Stockfish WASM"]}
                 link="https://chess.jakub.gradzewi.cz"
                 linkText="View site"
@@ -87,17 +87,17 @@ const Projects = () => {
           </section>
 
           <section>
-            <SectionHeader title="Tech demos" subtitle="Unfinished, still interesting" />
+            <SectionHeader title="Tech demos" subtitle="Not finished, still fun" />
             <div className="hairline-grid sm:grid-cols-2">
               <SquareBox
                 title="AI RPG Game Maker"
-                description="Run a tabletop RPG as the game master without the paperwork. A tablet on the table listens to the players' decisions, every player gets their character on a phone by scanning a QR code, and an AI assistant helps you stick to your own plot. Open-source framework on Cloudflare Workers, the story stays yours."
+                description="Run a tabletop RPG without drowning in paperwork. A tablet on the table listens to what the players decide, everyone scans a QR code to get their character on their phone, and an AI assistant helps you stick to your own plot. It's an open-source framework on Cloudflare Workers. The story stays yours."
                 link="https://rpg.jakub.gradzewi.cz/"
                 linkText="Visit site"
               />
               <SquareBox
                 title="EU Car Licence Plate Validator"
-                description="Open-source project for validating EU car licence plates. It can be used as a library for various of languages (python, java, typescript, go, ruby). It supports all EU countries and their licence plate formats."
+                description="Checks whether a car licence plate is valid, for every EU country and its formats. Open source, with libraries for Python, Java, TypeScript, Go and Ruby."
                 link="https://eu-licence.jakub.gradzewi.cz/"
               />
               <SquareBox
@@ -112,7 +112,7 @@ const Projects = () => {
               />
               <SquareBox
                 title="Quarkus as a Fullstack"
-                description="Can Quarkus be an all-in-one solution, API and frontend? This repo tries to validate that idea."
+                description="Can Quarkus do both the API and the frontend? I built this to find out."
                 link="https://github.com/TrueJacobG/quarkus-as-fullstack"
               />
             </div>
@@ -128,7 +128,7 @@ const Projects = () => {
               />
               <SquareBox
                 title="Android IP Camera"
-                description="Fixed the control panel on iOS Safari: the live preview now plays, and audio goes through Web Audio on WebKit browsers"
+                description="The control panel was broken on iOS Safari. Now the live preview plays, and audio works on WebKit browsers through Web Audio"
                 link="https://github.com/DigitallyRefined/android-ip-camera"
               />
               <SquareBox
@@ -167,22 +167,22 @@ const Projects = () => {
             <div className="hairline-grid sm:grid-cols-2">
               <SquareBox
                 title="All in one Lombok"
-                description="The part of Java journey. Every Lombok related knowledge you might need"
+                description="Part of my Java journey. Everything about Lombok you might need"
                 link="https://github.com/TrueJacobG/all-in-one-lombok"
               />
               <SquareBox
                 title="All in One AssertJ"
-                description="Java journey continues. This time I dived into AssertJ docs and I tried to find every interesting piece of knowledge in that testing framework"
+                description="The Java journey continues. This time I dug through the AssertJ docs for every interesting thing that testing framework can do"
                 link="https://github.com/TrueJacobG/all-in-one-assertj"
               />
               <SquareBox
-                title="Quiz for Japanese Hiragana and Katakana studying"
-                description="Additional resource for Anki. Test your Hiragana&Katakana knowledge with this simple tool."
+                title="Hiragana and Katakana quiz"
+                description="A little tool to use next to Anki, for testing your hiragana and katakana."
                 link="https://github.com/TrueJacobG/japanese-hiragana-katakana-quiz"
               />
               <SquareBox
-                title="Quiz application for Psychological Event"
-                description='Application for "Polskie Stowarzyszenie Studentów i Absolwentów Psychologii", Event located in Łódź, 2024'
+                title="Quiz for a psychology event"
+                description='Built for "Polskie Stowarzyszenie Studentów i Absolwentów Psychologii" and their 2024 event in Łódź'
                 link="https://github.com/TrueJacobG/pssiappka-2024"
               />
               <SquareBox
@@ -192,17 +192,17 @@ const Projects = () => {
               />
               <SquareBox
                 title="Sudoku Solver"
-                description="Just another sudoku solver... but with GUI"
+                description="Just another sudoku solver... but with a GUI"
                 link="https://github.com/TrueJacobG/sudoku-solver"
               />
               <SquareBox
                 title="Test your Python files with mypy"
-                description="Old school testing library for testing input-outputs and type checking with mypy"
+                description="An old school library for testing inputs and outputs, with mypy type checks"
                 link="https://github.com/TrueJacobG/testing-tool"
               />
               <SquareBox
                 title="Game of Life"
-                description="Just another game of life implementation... but with GUI"
+                description="Just another game of life... but with a GUI"
                 link="https://github.com/TrueJacobG/game-of-life"
               />
             </div>
@@ -216,12 +216,12 @@ const Projects = () => {
             <div className="hairline-grid sm:grid-cols-2">
               <SquareBox
                 title="Currency Hub"
-                description="Application for one of the courses at University of Lodz. Currency exchange with historical exchange rate tracker"
+                description="A university course project. Exchange currencies and see how the rates changed over time"
                 link="https://github.com/TrueJacobG/currency-hub"
               />
               <SquareBox
                 title="Cash Split"
-                description="Track all expenses during a trip with friends and split everything equally after. University of Lodz project."
+                description="Track all expenses during a trip with friends and split everything equally after. University of Łódź project."
                 link="https://github.com/TrueJacobG/io-project"
               />
               <SquareBox
