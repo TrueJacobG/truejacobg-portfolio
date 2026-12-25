@@ -1,5 +1,6 @@
 import Metadata from "@/components/metadata";
 import PageShell from "@/components/pageShell";
+import SectionHeader from "@/components/sectionHeader";
 import Image from "next/image";
 
 const opinions = [
@@ -27,56 +28,41 @@ const About = () => {
     <>
       <Metadata title="About" description="Fullstack developer working in TypeScript and Java: React Native apps, APIs on Cloudflare Workers and Spring Boot, PostgreSQL." path="/about" />
       <PageShell>
-        <section className="text-center mb-16 animate-fade-up">
-          <div className="relative inline-block mb-8">
-            <div className="absolute -inset-1 rounded-full bg-gradient-to-br from-emerald-500/30 to-cyan-500/30 blur-lg" />
-            <div className="relative w-40 h-40 sm:w-48 sm:h-48 rounded-full overflow-hidden ring-2 ring-white/10">
-              <Image src="/image.png" alt="Jakub Gradzewicz" width={200} height={200} className="object-cover w-full h-full" />
-            </div>
-          </div>
-          <p className="text-emerald-400/80 text-sm font-mono tracking-widest uppercase mb-3">About Me</p>
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">
-            Fullstack Developer · <span className="gradient-text">TypeScript & Java</span>
-          </h1>
-          <p className="text-zinc-400 text-lg max-w-2xl mx-auto leading-relaxed">
+        <section className="px-4 py-16 sm:px-8">
+          <Image src="/image.png" alt="Jakub Gradzewicz" width={72} height={72} className="mb-8 h-18 w-18 rounded-md bg-white object-cover" />
+          <h1 className="text-3xl font-semibold tracking-tight sm:text-5xl">Fullstack Developer, TypeScript & Java</h1>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
             I build products end to end: mobile apps, APIs, databases and the pipelines that ship them.
           </p>
         </section>
 
-        <section className="glass-card rounded-2xl p-6 sm:p-8 mb-12 animate-fade-up-delay-1">
-          <p className="text-zinc-300 leading-relaxed text-center sm:text-left mb-4">
-            Currently building <span className="text-zinc-100 font-medium">Trainbase</span>, a booking and payments app
-            for personal trainers, and <span className="text-zinc-100 font-medium">BFA</span>, a knowledge base for
-            anglers. Both are TypeScript end to end: React Native with Expo on mobile, Hono and Fastify APIs, and
-            PostgreSQL.
-          </p>
-          <p className="text-zinc-300 leading-relaxed text-center sm:text-left">
-            My core expertise lies in architecting robust backend solutions using Java 21 and Spring Boot. I thrive in
-            microservices environments, managing complex data across PostgreSQL and MySQL while ensuring system
-            reliability through Jenkins CI/CD pipelines and comprehensive testing with JUnit, Spock, and Cucumber. On the
-            frontend, I bridge the gap between logic and design using TypeScript and React. I am a firm believer in the
-            clean code philosophy, constantly exploring emerging technologies to solve complex problems with elegant,
-            maintainable solutions, and I use AI agents daily as part of that workflow.
-          </p>
+        <section className="border-t border-line px-4 py-10 sm:px-8">
+          <div className="max-w-3xl space-y-4">
+            <p className="leading-relaxed text-muted">
+              Currently building <span className="font-medium text-text">Trainbase</span>, a booking and payments app
+              for personal trainers, and <span className="font-medium text-text">BFA</span>, a knowledge base for
+              anglers. Both are TypeScript end to end: React Native with Expo on mobile, Hono and Fastify APIs, and
+              PostgreSQL.
+            </p>
+            <p className="leading-relaxed text-muted">
+              My core expertise lies in architecting robust backend solutions using Java 21 and Spring Boot. I thrive in
+              microservices environments, managing complex data across PostgreSQL and MySQL while ensuring system
+              reliability through Jenkins CI/CD pipelines and comprehensive testing with JUnit, Spock, and Cucumber. On the
+              frontend, I bridge the gap between logic and design using TypeScript and React. I am a firm believer in the
+              clean code philosophy, constantly exploring emerging technologies to solve complex problems with elegant,
+              maintainable solutions, and I use AI agents daily as part of that workflow.
+            </p>
+          </div>
         </section>
 
-        <section className="animate-fade-up-delay-2">
-          <div className="flex items-center gap-4 mb-8">
-            <div className="h-px flex-1 bg-gradient-to-r from-transparent to-emerald-500/30" />
-            <h2 className="text-2xl font-bold tracking-tight">IT Opinions</h2>
-            <div className="h-px flex-1 bg-gradient-to-l from-transparent to-emerald-500/30" />
-          </div>
-          <div className="grid sm:grid-cols-2 gap-3">
-            {opinions.map((opinion) => (
-              <div
-                key={opinion}
-                className="glass-card rounded-lg px-4 py-3 text-sm text-zinc-400 italic hover:text-zinc-300 transition-colors"
-              >
-                {opinion}
-              </div>
-            ))}
-          </div>
-        </section>
+        <SectionHeader title="IT opinions" />
+        <ul className="hairline-grid sm:grid-cols-2">
+          {opinions.map((opinion) => (
+            <li key={opinion} className="px-4 py-3 text-sm text-muted sm:px-8">
+              {opinion}
+            </li>
+          ))}
+        </ul>
       </PageShell>
     </>
   );

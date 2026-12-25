@@ -21,7 +21,7 @@ const Metadata = ({ title, description, path }: Props) => {
       <link rel="canonical" href={url} />
       <link rel="icon" href="/icon.svg" type="image/svg+xml" />
       <link rel="apple-touch-icon" href="/image.png" />
-      <meta name="theme-color" content="#09090b" />
+      <meta name="theme-color" content="#07090a" />
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content={SITE_NAME} />
       <meta property="og:title" content={fullTitle} />
