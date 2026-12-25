@@ -5,7 +5,8 @@ const GITHUB = "https://github.com/TrueJacobG";
 const years = [
   {
     year: "2026",
-    story: "Building Trainbase, BFA and Full Framework. I use AI agents daily.",
+    roles: ["Software developer at Epassi, from May", "Co-founder of Trainbase", "Founder of BFA"],
+    story: "BFA went live on Google Play. Then I rewrote its backend from Java to TypeScript, so the API, web and mobile share typed contracts.",
     built: [
       { name: "Trainbase", href: "https://trainbase.net" },
       { name: "BFA", href: "https://bfa.boats" },
@@ -18,10 +19,11 @@ const years = [
       { name: "pitest fix", href: "https://github.com/hcoles/pitest/pull/1485" },
       { name: "Advent of Code", href: `${GITHUB}/advent-of-code-2026` },
     ],
-    used: ["TypeScript", "React Native", "Expo", "Hono", "Fastify", "Cloudflare Workers", "PostgreSQL", "Rust", "Swift", "Go"],
+    used: ["TypeScript", "React Native", "Expo", "Fastify", "Hono", "Cloudflare Workers", "PostgreSQL", "Docker", "Java", "Ruby on Rails", "Jenkins", "Rust", "Swift", "Go"],
   },
   {
     year: "2025",
+    roles: ["Junior Java developer at Epassi"],
     story: "Fullstack work with Java and Next.js.",
     built: [
       { name: "Emoji Picker", href: "https://emoji-picker.jakub.gradzewi.cz" },
@@ -34,11 +36,16 @@ const years = [
       { name: "Fast Ruby fix", href: "https://github.com/fastruby/fast-ruby/pull/231" },
       { name: "Advent of Code", href: `${GITHUB}/advent-of-code-2025` },
     ],
-    used: ["Java", "Next.js", "TypeScript", "Quarkus", "Kotlin", "Swift"],
+    used: ["Java", "Spring Boot", "Ruby on Rails", "React", "Next.js", "TypeScript", "Quarkus", "Kotlin", "Swift"],
   },
   {
     year: "2024",
-    story: "React Native, plus fullstack work with Java and React.",
+    roles: [
+      "Junior Java developer at Epassi, from July",
+      "Java developer intern at Commerzbank, until June",
+      "Finished computer science at the University of Łódź, in September",
+    ],
+    story: "At Epassi I wrote business logic in Java and Rails, React interfaces in several languages and tests across services.",
     built: [
       { name: "Quiz app for a psychology event", href: `${GITHUB}/pssiappka-2024` },
       { name: "Spring as a Fullstack", href: `${GITHUB}/spring-as-fullstack` },
@@ -47,22 +54,25 @@ const years = [
       { name: "PrivateBin Java API fix", href: "https://github.com/InstantlyMoist/privatebin-java-api/pull/4" },
       { name: "Advent of Code", href: `${GITHUB}/advent-of-code-2024` },
     ],
-    used: ["Java", "Spring Boot", "React", "React Native", "TypeScript", "HTMX"],
+    used: ["Java", "Spring Boot", "Ruby on Rails", "React", "React Native", "TypeScript", "HTMX"],
   },
   {
     year: "2023",
-    story: "Fullstack work with Java and React.",
+    roles: ["Java developer intern at Commerzbank, from July", "Founder of BFA, from September"],
+    story: "At Commerzbank I worked on an internal banking tool. BFA started from an idea for my bachelor's thesis.",
     built: [
+      { name: "BFA", href: "https://bfa.boats" },
       { name: "Currency Hub", href: `${GITHUB}/currency-hub` },
       { name: "Cash Split", href: `${GITHUB}/io-project` },
       { name: "Emoji Splitter", href: `${GITHUB}/emoji-splitter` },
       { name: "Advent of Code", href: `${GITHUB}/advent-of-code-2023` },
     ],
-    used: ["Java", "React", "TypeScript", "Docker"],
+    used: ["Java", "Spring Boot", "PostgreSQL", "Maven", "React", "TypeScript", "Docker"],
   },
   {
     year: "2022",
-    story: "Java, and my first job.",
+    roles: ["Junior Java developer at Billennium, September to December", "Java developer intern at Billennium, July and August"],
+    story: "My first job. I built a currency calculator on the National Bank of Poland API, then worked on an internal tool for a medical company.",
     built: [
       { name: "Text Game Engine", href: `${GITHUB}/text-adventure-game-engine-old` },
       { name: "Sudoku Solver", href: `${GITHUB}/sudoku-solver` },
@@ -70,16 +80,18 @@ const years = [
       { name: "mypy testing tool", href: `${GITHUB}/testing-tool` },
       { name: "Advent of Code", href: `${GITHUB}/advent-of-code-2022` },
     ],
-    used: ["Java", "Python"],
+    used: ["Java", "Spring Boot", "JUnit", "Spock", "MySQL", "Angular", "Vaadin", "Python"],
   },
   {
     year: "2021",
+    roles: ["Computer science at the University of Łódź, from October"],
     story: "A year of experiments.",
     built: [{ name: "Advent of Code", href: `${GITHUB}/advent-of-code-2021` }],
     used: ["Python", "Flutter", "Go", "Rust", "Angular", "C++", "Android"],
   },
   {
     year: "2020",
+    roles: [],
     story: "I started with Python and found out that I love coding.",
     built: [],
     used: ["Python"],
@@ -89,11 +101,20 @@ const years = [
 const Timeline = () => {
   return (
     <ol className="divide-y divide-line border-y border-line">
-      {years.map(({ year, story, built, used }) => (
+      {years.map(({ year, roles, story, built, used }) => (
         <li key={year} className="grid gap-4 px-4 py-8 sm:px-8 md:grid-cols-[15rem_1fr] md:gap-10">
           <h2 className="font-mono text-4xl leading-none tracking-tight">{year}</h2>
           <div className="flex flex-col gap-4">
-            <p className="max-w-2xl leading-relaxed">{story}</p>
+            {roles.length > 0 && (
+              <ul aria-label={`Work and study in ${year}`} className="space-y-1">
+                {roles.map((role) => (
+                  <li key={role} className="font-semibold tracking-tight">
+                    {role}
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p className="max-w-2xl leading-relaxed text-muted">{story}</p>
             {built.length > 0 && (
               <ul aria-label={`Built in ${year}`} className="flex flex-wrap gap-x-5 gap-y-2">
                 {built.map(({ name, href }) => (
