@@ -51,6 +51,7 @@ const Projects = () => {
                 featured
                 title="Full Framework"
                 logo="/ff.svg"
+                badge="Work in progress"
                 description="I kept setting up the same coding rules on two Macs, so I made one workflow for Claude Code, Codex, GitHub Copilot and Antigravity. Each Mac still keeps its own permissions and private notes."
                 tech={["Python", "Markdown", "macOS"]}
                 link="https://github.com/TrueJacobG/full-agentic-workflow-framework"
