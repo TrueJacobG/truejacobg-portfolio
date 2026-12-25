@@ -1,28 +1,9 @@
 import Metadata from "@/components/metadata";
+import opinions from "@/components/opinions";
 import PageShell from "@/components/pageShell";
 import SectionHeader from "@/components/sectionHeader";
 import Timeline from "@/components/timeline";
 import Image from "next/image";
-
-const opinions = [
-  "Typescript over Javascript",
-  "Self-hosted over Cloud base",
-  "Containers over VMs",
-  'Static sites over "react everywhere"',
-  "Static typed languages over Dynamic / Duck typing languages",
-  "CI/CD pipelines are MUST HAVE",
-  "AI is just a tool",
-  "Modern Java is fresh and cool",
-  "PKL will be huge (mark my words)",
-  "Zod is marvelous (Parse, do not validate)",
-  "Testcontainers are awesome",
-  "Union types are must have (☕😔)",
-  "Postgres for (almost) everything",
-  "Composition over Inheritance",
-  "HTMX over SPAs (in 90% of cases)",
-  "Boring technology wins",
-  "Small PRs are a superpower",
-];
 
 const About = () => {
   return (
@@ -34,10 +15,10 @@ const About = () => {
           <h1 className="text-3xl font-semibold tracking-tight sm:text-5xl">Fullstack developer, TypeScript and Java</h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
             I make mobile apps, and then all the backend stuff they turn out to need. At work it&apos;s employee benefits
-            and voucher systems at Epassi in Łódź.
+            at Epassi in Łódź.
           </p>
           <p className="mt-3 max-w-xl leading-relaxed text-muted">
-            I learned by writing everything by hand. Now AI agents write a lot of it and I check their work.
+            I learned by writing everything by hand. With AI agents I get to build far more of my ideas.
           </p>
         </section>
 

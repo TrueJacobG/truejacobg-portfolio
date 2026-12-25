@@ -1,142 +1,158 @@
 import Link from "next/link";
+import { branches, entries, type Entry, type Kind } from "@/components/timelineData";
 
-const GITHUB = "https://github.com/TrueJacobG";
+const DOT = 14;
+const FORK = 16;
 
-const years = [
-  {
-    year: "2026",
-    roles: ["Software developer at Epassi, from May", "Co-founder of Trainbase", "Founder of BFA"],
-    story: "BFA landed on Google Play. Then I moved its backend from Java to TypeScript, so the API, web and mobile share one set of types.",
-    built: [
-      { name: "Trainbase", href: "https://trainbase.net" },
-      { name: "BFA", href: "https://bfa.boats" },
-      { name: "Full Framework", href: `${GITHUB}/full-agentic-workflow-framework` },
-      { name: "Chess Review", href: "https://chess.jakub.gradzewi.cz" },
-      { name: "AI RPG Game Maker", href: "https://rpg.jakub.gradzewi.cz/" },
-      { name: "Hidden Icons", href: "https://hiddenicons.jakub.gradzewi.cz" },
-      { name: "EU Licence Plate Validator", href: "https://eu-licence.jakub.gradzewi.cz/" },
-      { name: "Android IP Camera fixes", href: "https://github.com/DigitallyRefined/android-ip-camera/pull/182" },
-      { name: "pitest fix", href: "https://github.com/hcoles/pitest/pull/1485" },
-      { name: "Advent of Code", href: `${GITHUB}/advent-of-code-2026` },
-    ],
-    used: ["TypeScript", "React Native", "Expo", "Fastify", "Hono", "Cloudflare Workers", "PostgreSQL", "Docker", "Java", "Ruby on Rails", "Jenkins", "Rust", "Swift", "Go"],
-  },
-  {
-    year: "2025",
-    roles: ["Junior Java developer at Epassi"],
-    story: "Java on the back, Next.js on the front.",
-    built: [
-      { name: "Emoji Picker", href: "https://emoji-picker.jakub.gradzewi.cz" },
-      { name: "All in one Lombok", href: `${GITHUB}/all-in-one-lombok` },
-      { name: "All in One AssertJ", href: `${GITHUB}/all-in-one-assertj` },
-      { name: "Hiragana and Katakana quiz", href: `${GITHUB}/japanese-hiragana-katakana-quiz` },
-      { name: "Quarkus as a Fullstack", href: `${GITHUB}/quarkus-as-fullstack` },
-      { name: "Cucumber JVM docs", href: "https://github.com/cucumber/cucumber-jvm/pull/2973" },
-      { name: "AssertJ docs", href: "https://github.com/assertj/doc/pull/182" },
-      { name: "Fast Ruby fix", href: "https://github.com/fastruby/fast-ruby/pull/231" },
-      { name: "Advent of Code", href: `${GITHUB}/advent-of-code-2025` },
-    ],
-    used: ["Java", "Spring Boot", "Ruby on Rails", "React", "Next.js", "TypeScript", "Quarkus", "Kotlin", "Swift"],
-  },
-  {
-    year: "2024",
-    roles: [
-      "Junior Java developer at Epassi, from July",
-      "Java developer intern at Commerzbank, until June",
-      "Finished computer science at the University of Łódź, in September",
-    ],
-    story: "At Epassi I did a bit of everything: business logic in Java and Rails, React screens in several languages and tests across services.",
-    built: [
-      { name: "Quiz app for a psychology event", href: `${GITHUB}/pssiappka-2024` },
-      { name: "Spring as a Fullstack", href: `${GITHUB}/spring-as-fullstack` },
-      { name: "Spring Boot auth example", href: `${GITHUB}/java-spring-boot-3-security-example` },
-      { name: "Datafaker fixes", href: "https://github.com/datafaker-net/datafaker/pull/1434" },
-      { name: "PrivateBin Java API fix", href: "https://github.com/InstantlyMoist/privatebin-java-api/pull/4" },
-      { name: "Advent of Code", href: `${GITHUB}/advent-of-code-2024` },
-    ],
-    used: ["Java", "Spring Boot", "Ruby on Rails", "React", "React Native", "TypeScript", "HTMX"],
-  },
-  {
-    year: "2023",
-    roles: ["Java developer intern at Commerzbank, from July", "Founder of BFA, from September"],
-    story: "At Commerzbank I worked on an internal banking tool. Around then my bachelor's thesis idea turned into BFA.",
-    built: [
-      { name: "BFA", href: "https://bfa.boats" },
-      { name: "Currency Hub", href: `${GITHUB}/currency-hub` },
-      { name: "Cash Split", href: `${GITHUB}/io-project` },
-      { name: "Emoji Splitter", href: `${GITHUB}/emoji-splitter` },
-      { name: "Advent of Code", href: `${GITHUB}/advent-of-code-2023` },
-    ],
-    used: ["Java", "Spring Boot", "PostgreSQL", "Maven", "React", "TypeScript", "Docker"],
-  },
-  {
-    year: "2022",
-    roles: ["Junior Java developer at Billennium, September to December", "Java developer intern at Billennium, July and August"],
-    story: "My first job! First a currency calculator on the National Bank of Poland API, then an internal tool for a medical company.",
-    built: [
-      { name: "Text Game Engine", href: `${GITHUB}/text-adventure-game-engine-old` },
-      { name: "Sudoku Solver", href: `${GITHUB}/sudoku-solver` },
-      { name: "Game of Life", href: `${GITHUB}/game-of-life` },
-      { name: "mypy testing tool", href: `${GITHUB}/testing-tool` },
-      { name: "Advent of Code", href: `${GITHUB}/advent-of-code-2022` },
-    ],
-    used: ["Java", "Spring Boot", "JUnit", "Spock", "MySQL", "Angular", "Vaadin", "Python"],
-  },
-  {
-    year: "2021",
-    roles: ["Computer science at the University of Łódź, from October"],
-    story: "A year of trying things.",
-    built: [{ name: "Advent of Code", href: `${GITHUB}/advent-of-code-2021` }],
-    used: ["Python", "Flutter", "Go", "Rust", "Angular", "C++", "Android"],
-  },
-  {
-    year: "2020",
-    roles: [],
-    story: "I started with Python and found out that I love coding.",
-    built: [],
-    used: ["Python"],
-  },
-];
+const color: Record<Kind, string> = { work: "text-text", side: "text-mint", own: "text-muted" };
+const legend: Record<Kind, string> = { work: "work and study", side: "side jobs", own: "my projects" };
+const kinds: Kind[] = ["work", "side", "own"];
+
+const extents = branches.map((branch) => {
+  const own = entries.flatMap((entry, index) => (entry.type === "commit" && entry.branch === branch.id ? [index] : []));
+  const merge = entries.findIndex((entry) => entry.type === "commit" && entry.merges === branch.id);
+  return { ...branch, top: branch.running ? 0 : merge, bottom: own[own.length - 1] };
+});
+
+const x = (lane: number) => `calc(var(--gap) * ${lane} + var(--gap) / 2)`;
+const reach = (lane: number) => `calc(var(--gap) * ${lane} + 1px)`;
+
+interface LaneProps {
+  lane: number;
+  kind: Kind;
+}
+
+interface SegmentProps extends LaneProps {
+  from: number;
+  to?: number;
+}
+
+const segment = (from: number, to?: number) =>
+  to === undefined ? { top: from, bottom: 0 } : { top: from, height: to - from };
+
+const Line = ({ lane, kind, from, to }: SegmentProps) => (
+  <span className={`absolute w-0.5 -translate-x-1/2 bg-current ${color[kind]}`} style={{ left: x(lane), ...segment(from, to) }} />
+);
+
+const Fork = ({ lane, kind }: LaneProps) => (
+  <span
+    className={`absolute rounded-br-lg border-b-2 border-r-2 border-current ${color[kind]}`}
+    style={{ left: x(0), width: reach(lane), top: DOT, height: FORK }}
+  />
+);
+
+const Merge = ({ lane, kind, from, to }: SegmentProps) => (
+  <span
+    className={`absolute rounded-tr-lg border-r-2 border-t-2 border-current ${color[kind]}`}
+    style={{ left: x(0), width: reach(lane), ...segment(from, to) }}
+  />
+);
+
+const Dot = ({ lane, kind, hollow = false }: LaneProps & { hollow?: boolean }) => (
+  <span
+    className={`absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 border-2 border-current ${hollow ? "bg-ink" : "bg-current"} ${color[kind]}`}
+    style={{ left: x(lane), top: DOT }}
+  />
+);
+
+const Graph = ({ entry, index }: { entry: Entry; index: number }) => {
+  const visible = extents.filter(({ top, bottom }) => index >= top && index <= bottom);
+
+  return (
+    <div aria-hidden="true" className="relative w-[calc(var(--gap)*5)] shrink-0">
+      {visible.map(({ id, lane, kind, running, top, bottom }) => {
+        if (!running && index === top) return <Merge key={id} lane={lane} kind={kind} from={DOT - 1} />;
+        return (
+          <span key={id}>
+            {index === bottom && lane > 0 && <Fork lane={lane} kind={kind} />}
+            <Line lane={lane} kind={kind} from={running && index === 0 ? DOT : 0} to={index === bottom ? DOT : undefined} />
+          </span>
+        );
+      })}
+      {entry.type === "spur" && (
+        <>
+          {entry.merged && <Merge lane={entry.lane} kind={entry.kind} from={0} to={DOT} />}
+          <Fork lane={entry.lane} kind={entry.kind} />
+          <Dot lane={entry.lane} kind={entry.kind} />
+        </>
+      )}
+      {visible.map(({ id, lane, kind, running }) => {
+        const hasDot = (entry.type === "commit" && entry.branch === id) || (entry.type === "today" && running);
+        return hasDot && <Dot key={id} lane={lane} kind={kind} />;
+      })}
+      {entry.type === "fold" && <Dot lane={0} kind="work" hollow />}
+    </div>
+  );
+};
+
+const External = ({ href, children }: { href: string; children: React.ReactNode }) => (
+  <Link href={href} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">
+    {children}
+  </Link>
+);
+
+const kindOf = (entry: Entry) => {
+  if (entry.type === "spur") return entry.kind;
+  if (entry.type === "commit") return branches.find(({ id }) => id === entry.branch)?.kind;
+  return undefined;
+};
+
+const Content = ({ entry }: { entry: Entry }) => {
+  if (entry.type === "year") {
+    return <h2 className="pb-5 pt-6 font-mono text-3xl leading-none tracking-tight">{entry.year}</h2>;
+  }
+
+  if (entry.type === "fold") {
+    return (
+      <details>
+        <summary className="w-fit cursor-pointer font-mono text-xs leading-6 text-muted hover:text-text">{entry.title}</summary>
+        <ul className="flex flex-wrap gap-x-4 gap-y-1 pt-2 font-mono text-xs text-mint">
+          {entry.links.map(({ name, href }) => (
+            <li key={name}>
+              <External href={href}>{name}</External>
+            </li>
+          ))}
+        </ul>
+      </details>
+    );
+  }
+
+  const kind = kindOf(entry);
+  const href = "href" in entry ? entry.href : undefined;
+
+  return (
+    <>
+      <p className="text-sm font-semibold leading-6 tracking-tight sm:text-base">
+        {href ? <External href={href}>{entry.title}</External> : entry.title}
+        {kind && <span className="sr-only">, {legend[kind]}</span>}
+      </p>
+      {entry.note && <p className="max-w-xl text-sm leading-relaxed text-muted">{entry.note}</p>}
+    </>
+  );
+};
 
 const Timeline = () => {
   return (
-    <ol className="divide-y divide-line border-y border-line">
-      {years.map(({ year, roles, story, built, used }) => (
-        <li key={year} className="grid gap-4 px-4 py-8 sm:px-8 md:grid-cols-[15rem_1fr] md:gap-10">
-          <h2 className="font-mono text-4xl leading-none tracking-tight">{year}</h2>
-          <div className="flex flex-col gap-4">
-            {roles.length > 0 && (
-              <ul aria-label={`Work and study in ${year}`} className="space-y-1">
-                {roles.map((role) => (
-                  <li key={role} className="font-semibold tracking-tight">
-                    {role}
-                  </li>
-                ))}
-              </ul>
-            )}
-            <p className="max-w-2xl leading-relaxed text-muted">{story}</p>
-            {built.length > 0 && (
-              <ul aria-label={`Built in ${year}`} className="flex flex-wrap gap-x-5 gap-y-2">
-                {built.map(({ name, href }) => (
-                  <li key={name}>
-                    <Link href={href} target="_blank" rel="noopener noreferrer" className="font-mono text-sm text-mint underline-offset-4 hover:underline">
-                      {name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
-            <ul aria-label={`Used in ${year}`} className="flex flex-wrap gap-2">
-              {used.map((item) => (
-                <li key={item} className="border border-line px-2 py-1 font-mono text-xs text-muted">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </li>
-      ))}
-    </ol>
+    <section className="border-t border-line px-4 py-8 sm:px-8">
+      <ul aria-label="Colours" className="mb-8 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-muted">
+        {kinds.map((kind) => (
+          <li key={kind} className="flex items-center gap-2">
+            <span aria-hidden="true" className={`h-0.5 w-5 bg-current ${color[kind]}`} />
+            {legend[kind]}
+          </li>
+        ))}
+      </ul>
+      <ol className="[--gap:14px] sm:[--gap:28px]">
+        {entries.map((entry, index) => (
+          <li key={index} className="flex gap-3 sm:gap-6">
+            <Graph entry={entry} index={index} />
+            <div className={`min-w-0 flex-1 ${entry.type === "year" ? "" : "pb-5 pt-0.5"}`}>
+              <Content entry={entry} />
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 };
 
