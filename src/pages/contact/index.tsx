@@ -24,7 +24,7 @@ const Contact = () => {
     <>
       <Metadata title="Contact" description="Find Jakub Gradzewicz on GitHub and LinkedIn." path="/contact" />
       <PageShell>
-        <PageHeader title="Let&apos;s connect">Always happy to talk about code, coffee or fishing.</PageHeader>
+        <PageHeader title="Say hi">Always up for talking about code, coffee or fishing.</PageHeader>
 
         <ul className="border-t border-line">
           {socialLinks.map(({ href, label, handle, icon: Icon }) => (

@@ -6,7 +6,7 @@ const years = [
   {
     year: "2026",
     roles: ["Software developer at Epassi, from May", "Co-founder of Trainbase", "Founder of BFA"],
-    story: "BFA went live on Google Play. Then I rewrote its backend from Java to TypeScript, so the API, web and mobile share typed contracts.",
+    story: "BFA landed on Google Play. Then I moved its backend from Java to TypeScript, so the API, web and mobile share one set of types.",
     built: [
       { name: "Trainbase", href: "https://trainbase.net" },
       { name: "BFA", href: "https://bfa.boats" },
@@ -24,7 +24,7 @@ const years = [
   {
     year: "2025",
     roles: ["Junior Java developer at Epassi"],
-    story: "Fullstack work with Java and Next.js.",
+    story: "Java on the back, Next.js on the front.",
     built: [
       { name: "Emoji Picker", href: "https://emoji-picker.jakub.gradzewi.cz" },
       { name: "All in one Lombok", href: `${GITHUB}/all-in-one-lombok` },
@@ -45,7 +45,7 @@ const years = [
       "Java developer intern at Commerzbank, until June",
       "Finished computer science at the University of Łódź, in September",
     ],
-    story: "At Epassi I wrote business logic in Java and Rails, React interfaces in several languages and tests across services.",
+    story: "At Epassi I did a bit of everything: business logic in Java and Rails, React screens in several languages and tests across services.",
     built: [
       { name: "Quiz app for a psychology event", href: `${GITHUB}/pssiappka-2024` },
       { name: "Spring as a Fullstack", href: `${GITHUB}/spring-as-fullstack` },
@@ -59,7 +59,7 @@ const years = [
   {
     year: "2023",
     roles: ["Java developer intern at Commerzbank, from July", "Founder of BFA, from September"],
-    story: "At Commerzbank I worked on an internal banking tool. BFA started from an idea for my bachelor's thesis.",
+    story: "At Commerzbank I worked on an internal banking tool. Around then my bachelor's thesis idea turned into BFA.",
     built: [
       { name: "BFA", href: "https://bfa.boats" },
       { name: "Currency Hub", href: `${GITHUB}/currency-hub` },
@@ -72,7 +72,7 @@ const years = [
   {
     year: "2022",
     roles: ["Junior Java developer at Billennium, September to December", "Java developer intern at Billennium, July and August"],
-    story: "My first job. I built a currency calculator on the National Bank of Poland API, then worked on an internal tool for a medical company.",
+    story: "My first job! First a currency calculator on the National Bank of Poland API, then an internal tool for a medical company.",
     built: [
       { name: "Text Game Engine", href: `${GITHUB}/text-adventure-game-engine-old` },
       { name: "Sudoku Solver", href: `${GITHUB}/sudoku-solver` },
@@ -85,7 +85,7 @@ const years = [
   {
     year: "2021",
     roles: ["Computer science at the University of Łódź, from October"],
-    story: "A year of experiments.",
+    story: "A year of trying things.",
     built: [{ name: "Advent of Code", href: `${GITHUB}/advent-of-code-2021` }],
     used: ["Python", "Flutter", "Go", "Rust", "Angular", "C++", "Android"],
   },

@@ -27,18 +27,17 @@ const opinions = [
 const About = () => {
   return (
     <>
-      <Metadata title="About" description="Fullstack developer working in TypeScript and Java: React Native apps, APIs on Cloudflare Workers and Spring Boot, PostgreSQL." path="/about" />
+      <Metadata title="About" description="Jakub Gradzewicz makes mobile apps and backends in TypeScript and Java. The whole story, year by year." path="/about" />
       <PageShell>
         <section className="px-4 py-16 sm:px-8">
           <Image src="/image.png" alt="Jakub Gradzewicz" width={72} height={72} className="mb-8 h-18 w-18 rounded-md bg-white object-cover" />
           <h1 className="text-3xl font-semibold tracking-tight sm:text-5xl">Fullstack developer, TypeScript and Java</h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-            I build products end to end: mobile apps, APIs, databases and the pipelines that ship them. By day I work on
-            employee benefits and voucher systems at Epassi in Łódź.
+            I make mobile apps, and then all the backend stuff they turn out to need. At work it&apos;s employee benefits
+            and voucher systems at Epassi in Łódź.
           </p>
           <p className="mt-3 max-w-xl leading-relaxed text-muted">
-            I learned the fundamentals by writing everything by hand. Now I work with AI agents and keep them reliable
-            with typed contracts, regression suites and review gates.
+            I learned by writing everything by hand. Now AI agents write a lot of it and I check their work.
           </p>
         </section>
 
